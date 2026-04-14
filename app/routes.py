@@ -7,16 +7,16 @@ from app.forms import URLShortenerForm
 @app.route('/',methods = ['GET', 'POST'])
 @app.route('/index', methods=['GET','POST'])
 def index():
-    form = URLShortenerForm()
-    short_url = None
+    form = URLShortenerForm()  # Create an instance of the form to handle user input
+    short_url = None # Initialize short_url to None, it will be set after form submission
 
-    if form.validate_on_submit():
+    if form.validate_on_submit(): #is it valid and submitted?
         long_url = form.long_url.data
 
         # save long URL first
         url = URL(long_url=long_url, short_url='temp')
         db.session.add(url)
-        db.session.commit()   # id is generated here
+        db.session.commit()   # id is generated here after commit
 
         # base64 short code from ID
         url.short_url = encode_base64(url.id)
